@@ -32,3 +32,5 @@ powershell 命令`Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` �
 利用certbot命令自动下载
 
 优化 pem_to_pfx.js
+
+更新证书放到子进程去执行，否则会阻碍主进程，导致未响应
