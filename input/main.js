@@ -40,25 +40,9 @@ if(arch=='ia32'){
 }
 app.allowRendererProcessReuse = false;
 
-let redisServerInstance = {};
 async function main() {
   // 启动一个浏览器窗口
   await launchRenderer();
-  //启动redis服务器
-  redisServer = require('./lib/redisServer');
-  let port = require('./lib/getRandomPort');
-  redisServerInstance = new redisServer(await port());
-  await redisServerInstance.start();
-  console.log(redisServerInstance);
-  // await redisServer.stop();
-  //启动一个子进程
-  let fork = require('child_process').fork;
-  let child = fork(`${__dirname}/childprocess/https.js`);
-  console.log(redisServerInstance.redisInfo);
-  child.send(redisServerInstance.redisInfo);
-  child.on('message', (data) => {
-    console.log(data);
-  })
 }
 let electronRemote = require('@electron/remote/main');
 electronRemote.initialize();
@@ -259,10 +243,6 @@ app.on('activate', () => {
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and require them here.
 app.on('before-quit',async ()=>{
-    //关闭redis服务
-    if(redisServerInstance.stop){
-      await redisServerInstance.stop()
-    }
     traysArr.forEach((tray)=>{
         if(typeof(tray)!=='undefined'&&tray!=null){
             tray.destroy();
