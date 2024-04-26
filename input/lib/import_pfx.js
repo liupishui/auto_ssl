@@ -7,7 +7,7 @@ async function import_pfx(pfx_path){
         child_process.spawnSync('powershell',['-Command', importPfxScript],{encoding:'utf-8'});
         return true;
     }catch(e){
-        return Promise.reject(e);
+        return false;
     }
 
 }

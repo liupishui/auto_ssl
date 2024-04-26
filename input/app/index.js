@@ -1,4 +1,5 @@
 let electronRemote = window.nodeRequire('@electron/remote');
+let ipcRenderer = window.nodeRequire('electron').ipcRenderer;
 
 let app = new Vue({
     el:"#appId",
@@ -15,6 +16,9 @@ let app = new Vue({
     },
     mounted() {
         console.log(444);
+        ipcRenderer.on('updateRst',(event,args)=>{
+            console.log(args);
+        })
     },
     methods: {
         delCommand(index){
@@ -33,6 +37,10 @@ let app = new Vue({
                 commondTemp.command = this.commandTemp;
             };
             this.domainList.push(commondTemp);
+        },
+        update(index){
+            //更新单个证书
+            ipcRenderer.send('updatePfx',this.domainList[index]);
         },
         openLink(link){
             electronRemote.shell.openExternal(link)

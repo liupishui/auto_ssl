@@ -192,13 +192,14 @@ if (!gotTheLock) {
 } else {
     app.on('second-instance', (event, argv, workingDirectory) => {
         if(typeof(windowsAll[0])!=='undefined'){
-            if(windowsAll[0].isVisible()){
-                windowsAll[0].show();
-                windowsAll[0].focus();
+          console.log(windowsAll[0]);
+            if(windowsAll[0].win.isVisible()){
+                windowsAll[0].win.show();
+                windowsAll[0].win.focus();
             };
-            if(windowsAll[0].isMinimized()){
-                windowsAll[0].restore();
-                windowsAll[0].focus();
+            if(windowsAll[0].win.isMinimized()){
+                windowsAll[0].win.restore();
+                windowsAll[0].win.focus();
             };
         }
     })
@@ -262,3 +263,36 @@ app.on('before-quit',async ()=>{
         }
     })
 })
+
+
+  // 证书导入
+  // let import_pfx = require('./lib/import_pfx.js');
+  // import_pfx('c:\\test.pfx');
+  
+  // pem转pfx
+  // let pem_to_pfx = require('./lib/pem_to_pfx.js');
+  // pem_to_pfx('C:/Certbot/live/www.qk6080.com/cert.pem','C:/Certbot/live/www.qk6080.com/privkey.pem','C:/Certbot/live/www.qk6080.com/test.pfx')
+
+  // pem下载
+  // let certbot = require('./lib/certbot.js');
+  // console.log(await certbot('certbot certonly --manual -d www.qk6080.com  --server https://acme.freessl.cn/v2/DV90/directory/5012af8ul16u3do2n5km'));
+
+ipcMain.on('updatePfx',async (event,args)=>{
+    // pem下载
+  let certbot = require('./lib/certbot.js');
+  let isUpdate = false;
+  if(await certbot(args.command)){
+      // pem转pfx
+    let pem_to_pfx = require('./lib/pem_to_pfx.js');
+    if (await pem_to_pfx(`C:/Certbot/live/${args.name}/cert.pem`,`C:/Certbot/live/${args.name}/privkey.pem`,`C:/Certbot/live/${args.name}/pro.pfx`)) {
+      // 证书导入
+      let import_pfx = require('./lib/import_pfx.js');
+      if(await import_pfx(`C:/Certbot/live/${args.name}/pro.pfx`)){
+        isUpdate = true;
+      };
+    }
+    event.sender.send('updateRst',isUpdate);
+  };
+})
+
+

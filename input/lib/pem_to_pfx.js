@@ -15,12 +15,14 @@ async function exchange(pemCertPath='',pemKeyPath='',pfxPath='') {
     let getExtraResourcesPath = require('./getExtraResourcesPath.js');
     let opensslPath = `${getExtraResourcesPath()}/OpenSSL/bin/`;
     try{
-        let convertScript = `openssl pkcs12 -export -out c:/16.pfx -in C:/Certbot/live/www.qk6080.com/cert.pem -inkey C:/Certbot/live/www.qk6080.com/privkey.pem -password pass:123456`
+        let convertScript = `openssl pkcs12 -export -out ${pfxPath} -in ${pemCertPath} -inkey ${pemKeyPath} -password pass:123456`
         console.log(opensslPath);
         let rst = child_process.execSync(convertScript,{cwd:opensslPath});
         console.log(99999,rst);
+        return true;
     }catch(e){
         console.log(e)
+        return false;
     }
 }
 // console.log(`PFX file created at: ${pfxPath}`);
