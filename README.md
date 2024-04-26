@@ -2,9 +2,9 @@
 
 ### 用到的工具
 
-1.sll证书申请 https://freessl.cn/
+1.sll证书申请 https://freessl.cn/ (申请证书)
 
-2.certbot 下载 https://github.com/certbot/certbot/releases
+2.certbot 下载 https://github.com/certbot/certbot/releases (下载证书)
 
 ### 实现功能
 
@@ -20,3 +20,13 @@
 [ACME v2证书自动化快速入门](https://blog.freessl.cn/acme-quick-start/)
 
 [Powershell导入PFX证书](https://blog.csdn.net/softstand/article/details/128705820)
+
+### 说明
+
+powershell 命令`Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` 将当前用户的执行策略设置为 RemoteSigned，这意味着您可以运行本地未签名的脚本，但是从 Internet 下载的脚本必须由受信任的出版者签名。同时，使用 -Scope 参数设置为 CurrentUser，确保此设置只影响当前用户。最后，-Force 参数用于强制执行更改，以便无需确认。
+
+### todo
+
+利用certbot命令自动下载
+
+优化 pem_to_pfx.js
