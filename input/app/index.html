@@ -1,21 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script>
-        window.nodeRequire = require;
-        delete window.require;
-        delete window.exports;
-        delete window.module;
-    </script>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ssl证书自动更新</title>
+  <script>
+    window.nodeRequire = require;
+    delete window.require;
+    delete window.exports;
+    delete window.module;
+  </script>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+    }
+
+    body {
+      background: #f2f2f2;
+      padding: 20px 20px 0;
+    }
+
+    [v-cloak] {
+      display: none;
+    }
+
+    .form-box {
+      display: flex;
+      flex-flow: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-box .input_text {
+      width: 600px;
+      height: 36px;
+      padding: 0 10px;
+    }
+
+    .form-box .tip {
+      display: flex;
+      color: #666;
+      line-height: 2.8;
+    }
+
+    .btn-primary {
+      padding: 0 20px;
+      height: 38px;
+      background: #1e7fda;
+      cursor: pointer;
+      border: none;
+      color: #fff;
+
+    }
+
+    .btn-primary:hover {
+      background-color: #2290f7;
+    }
+
+    .certlist {
+      background: #fff;
+      border-top: 1px solid #ccc;
+      margin: 0 -20px;
+      height: calc(100vh - 110px);
+      overflow-y: auto;
+    }
+    .certlist .item{
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid #ddd;
+        align-items: center;
+    }
+    .certlist [class^='col-']{
+        padding: 5px 10px;
+    }
+    .certlist .col-2{
+        width: 400px;
+        word-break: break-all;
+        color: #2290f7;
+    }
+  </style>
 </head>
+
 <body>
-    4646
-    <script src="./js/jquery.js"></script>
-    <script src="./js/db.js"></script>
-    <script src="index.js"></script>
+  <div class="wp" v-cloak id="appId">
+    <div class="form-box">
+      <div class="form-group">
+        <input type="text" class="input_text" v-model="commandTemp" placeholder="请输入命令"> <button class="btn-primary" @click="addCommand">添加</button>
+      </div>
+      <div class="tip">
+        ACME 自动化获取地址 :
+        <div @click="openLink('https://freessl.cn/acme-deploy')" class="link">https://freessl.cn/acme-deploy</div>
+      </div>
+
+    </div>
+    <div class="certlist">
+      <div v-for="(item,index) in domainList" class="item">
+        <div class="col-1">
+          {{item.name}}
+        </div>
+        <div class="col-2">
+          {{item.command}}
+        </div>
+        <div class="col-3">
+          <button @click="delCommand(index)" class="btn-primary">
+            删除
+          </button>
+          <button @click="update(index)" class="btn-primary">
+            更新证书
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./js/jquery.js"></script>
+  <script src="./js/vue.min.js"></script>
+  <script src="./js/db.js"></script>
+  <script src="index.js"></script>
 </body>
+
 </html>

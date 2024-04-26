@@ -25,6 +25,8 @@
 
 powershell 命令`Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` 将当前用户的执行策略设置为 RemoteSigned，这意味着您可以运行本地未签名的脚本，但是从 Internet 下载的脚本必须由受信任的出版者签名。同时，使用 -Scope 参数设置为 CurrentUser，确保此设置只影响当前用户。最后，-Force 参数用于强制执行更改，以便无需确认。
 
+第一次使用需要手动执行命令`certbot certonly --manual -d www.qk6080.com  --server https://acme.freessl.cn/v2/DV90/directory/5012af8ul16u3do2n5km`;
+
 ### todo
 
 利用certbot命令自动下载

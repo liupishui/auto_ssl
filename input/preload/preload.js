@@ -11,7 +11,7 @@ require('electron').webFrame.executeJavaScript('window.__dirname_app = "' + __di
 //解决页面内alert/confirm后 input无法获得焦点
 window.alert = function (message) {
     var options = {
-        title:"修改标题",
+        title:"ssl证书自动更新",
         type: 'warning',
         buttons: ["确定"],
         defaultId: 0,
@@ -29,7 +29,7 @@ window.confirm = function (message, buttons) {
     }
     const buttonIdx = electronRemote.dialog.showMessageBoxSync(null, {
         type: 'question',
-        title:"修改标题",
+        title:"ssl证书自动更新",
         buttons: buttonsRst,
         defaultId: 1,
         cancelId: 0,

@@ -41,17 +41,19 @@ if(arch=='ia32'){
 app.allowRendererProcessReuse = false;
 
 async function main() {
-  //证书导入
+  
+  // 证书导入
   // let import_pfx = require('./lib/import_pfx.js');
   // import_pfx('c:\\test.pfx');
   // 启动一个浏览器窗口
-  //pem转pfx
-  let pem_to_pfx = require('./lib/pem_to_pfx.js');
-  pem_to_pfx('C:/Certbot/live/www.qk6080.com/cert.pem','C:/Certbot/live/www.qk6080.com/privkey.pem','C:/Certbot/live/www.qk6080.com/test.pfx')
-  let rootDir = 'C:/Certbot/live/www.qk6080.com';
-  let files = fs.readdirSync(rootDir);
-  console.log(files[0]);
-  console.log(fs.readFileSync(rootDir+'/'+files[0]));
+  
+  // pem转pfx
+  // let pem_to_pfx = require('./lib/pem_to_pfx.js');
+  // pem_to_pfx('C:/Certbot/live/www.qk6080.com/cert.pem','C:/Certbot/live/www.qk6080.com/privkey.pem','C:/Certbot/live/www.qk6080.com/test.pfx')
+
+  // pem下载
+  // let certbot = require('./lib/certbot.js');
+  // console.log(await certbot('certbot certonly --manual -d www.qk6080.com  --server https://acme.freessl.cn/v2/DV90/directory/5012af8ul16u3do2n5km'));
   await launchRenderer();
 }
 let electronRemote = require('@electron/remote/main');
