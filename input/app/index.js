@@ -36,7 +36,7 @@ let app = new Vue({
                 if (this.$data.domainList[index].isUpdateInProgress == true) {
                     return;
                 }
-                if(new Date().getTime() - item.lastUpdateTime > 10*60*1000){
+                if(new Date().getTime() - item.lastUpdateTime > 88*24*60*60*1000){
                     //10分钟更新一次
                     this.update(index);
                 }
