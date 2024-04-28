@@ -8,17 +8,58 @@ let app = new Vue({
             domainList:[
                 {
                     name:'www.qk6080.com',
-                    command:'certbot certonly --manual -d www.qk6080.com  --server https://acme.freessl.cn/v2/DV90/directory/5012af8ul16u3do2n5km'
+                    command:'certbot certonly --manual -d www.qk6080.com  --server https://acme.freessl.cn/v2/DV90/directory/5012af8ul16u3do2n5km',
+                    isUpdateInProgress:false,
+                    lastUpdateTime:0
                 },
             ],
             commandTemp:'',
         }
     },
     mounted() {
-        console.log(444);
+        let data = DB.getItem('data');
+        if (data != null) {
+            this.domainList = JSON.parse(data);
+        }
         ipcRenderer.on('updateRst',(event,args)=>{
-            console.log(args);
+            console.log(args)
+            this.domainList.forEach((item, index)=>{
+                if(item.name == args.name){
+                    this.$data.domainList[index].isUpdateInProgress = false;
+                    this.$data.domainList[index].lastUpdateTime = new Date().getTime();
+                    console.log(2222);
+                }
+            })
         })
+        setInterval(() => {
+            this.domainList.forEach((item,index)=>{
+                if (this.$data.domainList[index].isUpdateInProgress == true) {
+                    return;
+                }
+                if(new Date().getTime() - item.lastUpdateTime > 10*60*1000){
+                    //10分钟更新一次
+                    this.update(index);
+                }
+            })
+        }, 1000);
+    },
+    computed:{
+        updateStatus:function(){
+            return (item) =>{
+                return item.isUpdateInProgress ? '证书更新中':'更新证书'
+            }
+        },
+        ExpiryDate:function(){
+            return (item)=>{
+                let rstStr='';
+                if (item.lastUpdateTime==0) {
+                    rstStr = '证书未初始化';
+                }else{
+                    rstStr = '有效期至:' + new Date(new Date(item.lastUpdateTime).getTime() + 89*24*60*60*1000).toLocaleDateString();
+                }
+                return rstStr;
+            }
+        }
     },
     methods: {
         delCommand(index){
@@ -35,15 +76,43 @@ let app = new Vue({
             if(commandNameArr.length>0 && commandNameArr[0][1]){
                 commondTemp.name = commandNameArr[0][1];
                 commondTemp.command = this.commandTemp;
+                commondTemp.lastUpdateTime = 0;
+                let hasDomain = this.domainList.filter(item=>{
+                    return item.name == commondTemp.name;
+                }).length > 0;
+                if (!hasDomain) {
+                    this.domainList.push(commondTemp);
+                }else{
+                    alert('域名已存在，请勿重复添加');
+                }
+            }else{
+                alert('命令格式不正确，请认真检查');
             };
-            this.domainList.push(commondTemp);
         },
         update(index){
             //更新单个证书
-            ipcRenderer.send('updatePfx',this.domainList[index]);
+            if(this.$data.domainList[index].isUpdateInProgress){
+                return;
+            }
+            ipcRenderer.send('updatePfx',this.$data.domainList[index]);
+            this.$data.domainList[index].isUpdateInProgress = true;
         },
         openLink(link){
             electronRemote.shell.openExternal(link)
         }
     },
+    watch:{
+        'domainList':{
+            handler:(newData,oldData)=>{
+                console.log(JSON.stringify(newData),JSON.stringify(oldData));
+                let dataSave = JSON.parse(JSON.stringify(newData));
+                dataSave = dataSave.map(item=>{
+                    item.isUpdateInProgress = false;
+                    return item;
+                })
+                DB.setItem('data',JSON.stringify(dataSave));
+            },
+            deep:true
+        }
+    }
 })

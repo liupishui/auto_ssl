@@ -278,21 +278,18 @@ app.on('before-quit',async ()=>{
   // console.log(await certbot('certbot certonly --manual -d www.qk6080.com  --server https://acme.freessl.cn/v2/DV90/directory/5012af8ul16u3do2n5km'));
 
 ipcMain.on('updatePfx',async (event,args)=>{
-    // pem下载
-  let certbot = require('./lib/certbot.js');
-  let isUpdate = false;
-  if(await certbot(args.command)){
-      // pem转pfx
-    let pem_to_pfx = require('./lib/pem_to_pfx.js');
-    if (await pem_to_pfx(`C:/Certbot/live/${args.name}/cert.pem`,`C:/Certbot/live/${args.name}/privkey.pem`,`C:/Certbot/live/${args.name}/pro.pfx`)) {
-      // 证书导入
-      let import_pfx = require('./lib/import_pfx.js');
-      if(await import_pfx(`C:/Certbot/live/${args.name}/pro.pfx`)){
-        isUpdate = true;
-      };
+  let child_process = require('child_process');
+  let child = child_process.fork(__dirname + '/childprocess/update.js');
+  child.on('message',msg =>{
+    args = {...args,...msg};
+    event.sender.send('updateRst',args);
+    try{
+      process.kill(child.pid);
+    }catch(e){
+
     }
-    event.sender.send('updateRst',isUpdate);
-  };
+  })
+  child.send(args);
 })
 
 
