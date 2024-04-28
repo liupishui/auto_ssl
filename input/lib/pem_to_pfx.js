@@ -18,7 +18,6 @@ async function exchange(pemCertPath='',pemKeyPath='',pfxPath='') {
         let convertScript = `openssl pkcs12 -export -out ${pfxPath} -in ${pemCertPath} -inkey ${pemKeyPath} -password pass:123456`
         console.log(opensslPath);
         let rst = child_process.execSync(convertScript,{cwd:opensslPath});
-        console.log(99999,rst);
         return true;
     }catch(e){
         console.log(e)
