@@ -36,6 +36,7 @@ powershell 命令`Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` �
 
 更新证书放到子进程去执行，否则会阻碍主进程，导致未响应
 
+//证书更新后是否需要重启iis
 
 
 ## 查看安装证书的命令
