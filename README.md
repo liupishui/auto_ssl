@@ -21,6 +21,7 @@
 
 [Powershell导入PFX证书](https://blog.csdn.net/softstand/article/details/128705820)
 
+[APPCMD文档说明](https://learn.microsoft.com/zh-cn/iis/get-started/getting-started-with-iis/getting-started-with-appcmdexe#how-to-use-appcmdexe)
 ### 说明
 
 powershell 命令`Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` 将当前用户的执行策略设置为 RemoteSigned，这意味着您可以运行本地未签名的脚本，但是从 Internet 下载的脚本必须由受信任的出版者签名。同时，使用 -Scope 参数设置为 CurrentUser，确保此设置只影响当前用户。最后，-Force 参数用于强制执行更改，以便无需确认。
@@ -34,3 +35,35 @@ powershell 命令`Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` �
 优化 pem_to_pfx.js
 
 更新证书放到子进程去执行，否则会阻碍主进程，导致未响应
+
+
+
+## 查看安装证书的命令
+
+1.powershell的方式
+
+```powershell
+Get-ChildItem -Path Cert:\LocalMachine\My | Format-List
+```
+
+2.cmd命令
+
+```bash
+certutil -store My
+```
+
+
+## powershell绑定ssl证书的示例
+
+`
+Import-Module WebAdministration
+$siteName = "jiuyijituan"
+$thumbprint = "3470fac97680e3731ad25ec612a97a5afc6ca088"
+$bindingInfo = "*:443:qk60080.com"
+$certStore = "My"
+
+New-WebBinding -Name $siteName -Port 443 -Protocol https -HostHeader "qk60080.com" -SslFlags 1
+$binding = Get-WebBinding -Name $siteName -Port 443 -Protocol https
+$binding.AddSslCertificate($thumbprint, $certStore)
+
+`

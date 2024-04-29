@@ -74,7 +74,7 @@ let app = new Vue({
             let commandNameArr = Array.from(commandName);
             let commondTemp = {};
             if(commandNameArr.length>0 && commandNameArr[0][1]){
-                commondTemp.name = commandNameArr[0][1];
+                commondTemp.name = commandNameArr[0][1].trim();
                 commondTemp.command = this.commandTemp;
                 commondTemp.lastUpdateTime = 0;
                 let hasDomain = this.domainList.filter(item=>{

@@ -3,12 +3,9 @@ async function certbot(command){
     let child_process = require('child_process');
     let certbotBinPath = `C:/Program Files/Certbot/bin`;
     try{
-        //
         let rst = child_process.execSync(`${command} --force-renewal`,{cwd:certbotBinPath,encoding:'utf-8'});
-        // console.log(rst);
         return true;
     }catch(e){
-        // console.log(e.stderr.toString());
         return false;
     }
     // certbot certonly --manual -d www.qk6080.com  --server https://acme.freessl.cn/v2/DV90/directory/5012af8ul16u3do2n5km

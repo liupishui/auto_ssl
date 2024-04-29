@@ -1,10 +1,12 @@
-let getCertificateList = function () {
-
+let getCertificateList = function (certCat = 'My') {
+    //证书分类 certCat My|Root  默认My
     const { execSync } = require('child_process');
 
     // 执行 certutil 命令获取证书列表
-    process.env.CERTUTIL_NO_UI = '1';
-    let stdout = execSync('certutil -store My', { windowsHide: true, encoding: 'buffer' });
+    // process.env.CERTUTIL_NO_UI = '1';
+    let stdout = execSync(`certutil -store ${certCat}`, { windowsHide: true, encoding: 'buffer' });
+    // 另一个获取证书列表的命令(在powershell里执行) Get-ChildItem -Path Cert:\LocalMachine\My | Format-List
+
     // 解析 stdout 中的证书信息
     // 定义正则表达式匹配证书信息的模式
     // const pattern = /================ ([\s\S]*)/gm;
@@ -37,17 +39,13 @@ let getCertificateList = function () {
 
         }
         let patternHash = /\(sha1\): (.*)\r\n/gm.exec(certificateInfoEach.extraInfo);
-        try{
-            certificateInfoEach.hash = patternHash[1];//证书哈希
-        }catch(e){
-            console.log(item);
-        }
+        certificateInfoEach.hash = patternHash == null ? null : patternHash[1];//证书哈希
         let patternKeyContainer = /密钥容器 = (.*)\r\n/gm.exec(certificateInfoEach.extraInfo);
-        certificateInfoEach.KeyContainer = patternKeyContainer[1];//密钥容器
+        certificateInfoEach.KeyContainer = patternKeyContainer == null ? null : patternKeyContainer[1];//密钥容器
         let patternOnlyContainerName = /唯一容器名称:\s+(.*)\r\n/gm.exec(certificateInfoEach.extraInfo);
-        certificateInfoEach.onlyContainerName = patternOnlyContainerName[1];//唯一容器名称
+        certificateInfoEach.onlyContainerName = patternOnlyContainerName == null ? null : patternOnlyContainerName[1];//唯一容器
         let patternProvideParam = /提供程序 = (.*)\r\n/gm.exec(certificateInfoEach.extraInfo);
-        certificateInfoEach.provideParam = patternProvideParam[1];//提供程序
+        certificateInfoEach.provideParam = patternProvideParam == null ? null : patternProvideParam[1];//提供程序
         certificateListArr.push(certificateInfoEach);
     })
     return certificateListArr;

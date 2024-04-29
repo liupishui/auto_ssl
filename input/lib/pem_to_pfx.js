@@ -1,4 +1,4 @@
-async function exchange(pemCertPath='',pemKeyPath='',pfxPath='') {
+async function pem_to_pfx(pemCertPath='',pemKeyPath='',pfxPath='') {
     const fs = require('fs');
     let child_process = require("child_process");
 
@@ -25,6 +25,6 @@ async function exchange(pemCertPath='',pemKeyPath='',pfxPath='') {
     }
 }
 // console.log(`PFX file created at: ${pfxPath}`);
-module.exports = exchange
+module.exports = pem_to_pfx
 
 // pkcs12 -export -out D:\home\sckq.pfx -in C:\Certbot\live\scsty.cn\fullchain.pem -inkey D:\home\privkey.pem -nodes
