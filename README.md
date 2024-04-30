@@ -39,6 +39,8 @@ powershell 命令`Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` �
 
 IIS里证书第一次需要手动导入
 
+部署证书和pem转pfx都用```C:\Certbot\live\domainname\fullchain.pem```防止因证书链不完整，浏览器小程序等提示风险网站
+
 ### todo
 
 利用certbot命令自动下载
@@ -53,6 +55,7 @@ IIS里证书第一次需要手动导入
 
 改为Let's Encrypt申请免费证书，调通单域名证书和通配符证书
 
+通配符证书pfx测试
 
 ## 查看安装证书的命令
 

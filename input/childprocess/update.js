@@ -4,7 +4,7 @@ process.on('message', async args => {
     if (await certbot(args.command)) {
         // pem转pfx
         let pem_to_pfx = require('../lib/pem_to_pfx.js');
-        if (await pem_to_pfx(`C:/Certbot/live/${args.name}/cert.pem`, `C:/Certbot/live/${args.name}/privkey.pem`, `C:/Certbot/live/${args.name}/pro.pfx`)) {
+        if (await pem_to_pfx(`C:/Certbot/live/${args.name}/fullchain.pem`, `C:/Certbot/live/${args.name}/privkey.pem`, `C:/Certbot/live/${args.name}/pro.pfx`)) {
             //获取原有证书
             let certificateList = require('../lib/certificateList.js');
             let certificateListArr = certificateList();
