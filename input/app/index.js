@@ -38,7 +38,10 @@ let app = new Vue({
                     return;
                 }
                 if(new Date().getTime() - item.lastUpdateTime > 88*24*60*60*1000){
-                    //10分钟更新一次
+                    //88天更新一次
+                    if (new Date().getHours()<4 && new Date().getHours()>=0) {
+                        //凌晨1到3点自动更新
+                    }
                     this.update(index);
                 }
             })
