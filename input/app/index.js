@@ -26,8 +26,9 @@ let app = new Vue({
             this.domainList.forEach((item, index)=>{
                 if(item.name == args.name){
                     this.$data.domainList[index].isUpdateInProgress = false;
-                    this.$data.domainList[index].lastUpdateTime = new Date().getTime();
-                    console.log(2222);
+                    if(args.isUpdate==true){
+                        this.$data.domainList[index].lastUpdateTime = new Date().getTime();
+                    }
                 }
             })
         })
@@ -36,7 +37,7 @@ let app = new Vue({
                 if (this.$data.domainList[index].isUpdateInProgress == true) {
                     return;
                 }
-                if(new Date().getTime() - item.lastUpdateTime > 200*60*60*1000){
+                if(new Date().getTime() - item.lastUpdateTime > 88*24*60*60*1000){
                     //10分钟更新一次
                     this.update(index);
                 }
