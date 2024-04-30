@@ -39,8 +39,6 @@ if(arch=='ia32'){
     app.disableHardwareAcceleration();//解决32位系统黑屏问题
 }
 app.allowRendererProcessReuse = false;
-let certificateList = require('./lib/certificateList');
-console.log(certificateList());
 async function main() {
   
   // 证书导入

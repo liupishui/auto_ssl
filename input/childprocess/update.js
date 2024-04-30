@@ -11,6 +11,9 @@ process.on('message', async args => {
             // 证书导入
             let import_pfx = require('../lib/import_pfx.js');
             if (await import_pfx(`C:/Certbot/live/${args.name}/pro.pfx`)) {
+                rst.isUpdate = true;
+                //因为有的服务器不需要或者没有启用iis服务器，所有证书绑定是否成功都默认证书更新成功了。
+                // 没有启用iis服务器执行证书绑定等其他命令失败，rst.isUpdate=false会导致证书不断下载更新
                 try {
                     //导入成功后，将证书绑定到对应的iis站点
                     let certificateListArrLast = certificateList();
@@ -38,9 +41,8 @@ process.on('message', async args => {
                     //重启iis
                     let { execSync } = require('child_process');
                     execSync('iisreset')
-                    rst.isUpdate = true;
                 } catch (e) {
-                    rst.isUpdate = false;
+                   // rst.isUpdate = false;
                 }
             };
         }

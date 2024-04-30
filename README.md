@@ -28,6 +28,8 @@ powershell 命令`Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` �
 
 第一次使用需要手动执行命令`certbot certonly --manual -d www.qk6080.com  --server https://acme.freessl.cn/v2/DV90/directory/5012af8ul16u3do2n5km`;
 
+IIS里证书第一次需要手动导入
+
 ### todo
 
 利用certbot命令自动下载

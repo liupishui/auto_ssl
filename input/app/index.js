@@ -22,7 +22,7 @@ let app = new Vue({
             this.domainList = JSON.parse(data);
         }
         ipcRenderer.on('updateRst',(event,args)=>{
-            console.log(args)
+            // console.log(args)
             this.domainList.forEach((item, index)=>{
                 if(item.name == args.name){
                     this.$data.domainList[index].isUpdateInProgress = false;
@@ -108,7 +108,7 @@ let app = new Vue({
     watch:{
         'domainList':{
             handler:(newData,oldData)=>{
-                console.log(JSON.stringify(newData),JSON.stringify(oldData));
+                // console.log(JSON.stringify(newData),JSON.stringify(oldData));
                 let dataSave = JSON.parse(JSON.stringify(newData));
                 dataSave = dataSave.map(item=>{
                     item.isUpdateInProgress = false;
