@@ -1,4 +1,5 @@
 let getCertificateList = function (certCat = 'My') {
+    //获取电脑证书列表
     //证书分类 certCat My|Root  默认My
     const { execSync } = require('child_process');
 
@@ -6,16 +7,6 @@ let getCertificateList = function (certCat = 'My') {
     // process.env.CERTUTIL_NO_UI = '1';
     let stdout = execSync(`certutil -store ${certCat}`, { windowsHide: true, encoding: 'buffer' });
     // 另一个获取证书列表的命令(在powershell里执行) Get-ChildItem -Path Cert:\LocalMachine\My | Format-List
-
-    // 解析 stdout 中的证书信息
-    // 定义正则表达式匹配证书信息的模式
-    // const pattern = /================ ([\s\S]*)/gm;
-    // const pattern = /================ [\s\S]{2} (\d+) ================\s*序列号: ([\da-fA-F]+)\s*颁发者: ([^\n]+)\s* NotBefore: (.+)\s* NotAfter: (.+)\s*使用者: ([^\n]+)\s*([\s\S]*?)\s*通过了加密测试/g;
-    // const pattern = /================ [\s\S]{3} (\d+) ================\s*[\s\S]{5}:\s*([\da-fA-F]+)\s*[\s\S]{5}:\s*(.+)\s*NotBefore:\s*(.+)\s*NotAfter:\s+(.+)\s*[\s\S]{5}:\s*(.+)\s*([\s\S]*?)==/g;
-    // 使用正则表达式匹配字符串中的证书信息
-    // stdout.replace(pattern,(a,b)=>{
-    //     console.log(a,b);
-    // })
     let iconv = require('iconv-lite');
     let chardet = require('chardet');
     // console.log(chardet.detect(stdout));
@@ -49,17 +40,5 @@ let getCertificateList = function (certCat = 'My') {
         certificateListArr.push(certificateInfoEach);
     })
     return certificateListArr;
-    // console.log(split1);
-    // let match;
-    // while ((match = pattern.exec(stdout)) !== null) {
-    //   const [, index, serial, issuer, validFrom, validTo, subject, extraInfo] = match;
-    //   console.log(`证书 ${index}:`);
-    //   console.log(`序列号: ${serial}`);
-    //   console.log(`颁发者: ${issuer}`);
-    //   console.log(`有效期: ${validFrom} - ${validTo}`);
-    //   console.log(`使用者: ${subject}`);
-    //   console.log(`额外信息: ${extraInfo.trim()}`);
-    //   console.log('---');
-    // }
 }
 module.exports = getCertificateList
