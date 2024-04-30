@@ -69,3 +69,7 @@ $binding = Get-WebBinding -Name $siteName -Port 443 -Protocol https
 $binding.AddSslCertificate($thumbprint, $certStore)
 
 `
+
+### certbot安装路径
+
+C:/Program Files/Certbot
