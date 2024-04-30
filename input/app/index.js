@@ -75,24 +75,29 @@ let app = new Vue({
                 alert('请输入证书更新命令,获取地址 https://freessl.cn/acme-deploy');
                 return;
             }
-            let commandName = this.commandTemp.matchAll(/-d (.*) --server/g);
-            let commandNameArr = Array.from(commandName);
+            // let commandName = this.commandTemp.matchAll(/-d (.*) --server/g);
+            var paramArr = this.commandTemp.split('--server')[0].split(' ');
+            // let commandNameArr = Array.from(commandName);
             let commondTemp = {};
-            if(commandNameArr.length>0 && commandNameArr[0][1]){
-                commondTemp.name = commandNameArr[0][1].trim();
+
+            try{
+                let commandName = paramArr.filter(item=>{
+                    return item.indexOf('.')!==-1;
+                })[0].trim();  
+                commondTemp.name = commandName;
                 commondTemp.command = this.commandTemp;
                 commondTemp.lastUpdateTime = 0;
                 let hasDomain = this.domainList.filter(item=>{
-                    return item.name == commondTemp.name;
+                    return item.name == commandName;
                 }).length > 0;
                 if (!hasDomain) {
                     this.domainList.push(commondTemp);
                 }else{
                     alert('域名已存在，请勿重复添加');
                 }
-            }else{
+            }catch(e){
                 alert('命令格式不正确，请认真检查');
-            };
+            }
         },
         update(index){
             //更新单个证书

@@ -37,7 +37,7 @@ powershell 命令`Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` �
 certbot 申请通配符证书命令(第一次也需要手动执行)：
 
 ```bash
-certbot.exe certonly -d "*.qk6080.com" --manual --preferred-challenges dns-01  --server https://acme-v02.api.letsencrypt.org/directory
+certbot.exe certonly -d *.qk6080.com --manual --preferred-challenges dns-01  --server https://acme-v02.api.letsencrypt.org/directory
 ```
 
 
