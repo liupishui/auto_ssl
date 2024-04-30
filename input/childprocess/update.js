@@ -50,6 +50,8 @@ process.on('message', async args => {
         setTimeout(() => {
             process.exit(0);
         }, 100);
+    }else{
+        process.send(rst);
     };
 });
 // 添加错误处理

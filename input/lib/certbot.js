@@ -4,6 +4,7 @@ async function certbot(command){
     let certbotBinPath = `C:/Program Files/Certbot/bin`;
     try{
         let rst = child_process.execSync(`${command} --force-renewal`,{cwd:certbotBinPath,encoding:'utf-8'});
+        console.log(rst);
         return true;
     }catch(e){
         return false;

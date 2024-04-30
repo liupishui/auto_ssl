@@ -22,6 +22,15 @@
 [Powershell导入PFX证书](https://blog.csdn.net/softstand/article/details/128705820)
 
 [APPCMD文档说明](https://learn.microsoft.com/zh-cn/iis/get-started/getting-started-with-iis/getting-started-with-appcmdexe#how-to-use-appcmdexe)
+
+[证书申请和certbot使用](https://www.cnblogs.com/wangmo/p/13029931.html)
+
+[letsencrypt.org官网](https://letsencrypt.org/zh-cn/docs/)
+
+```bash
+certbot.exe certonly -d "*.qk6080.com" --manual --preferred-challenges dns-01  --server https://acme-v02.api.letsencrypt.org/directory
+```
+
 ### 说明
 
 powershell 命令`Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` 将当前用户的执行策略设置为 RemoteSigned，这意味着您可以运行本地未签名的脚本，但是从 Internet 下载的脚本必须由受信任的出版者签名。同时，使用 -Scope 参数设置为 CurrentUser，确保此设置只影响当前用户。最后，-Force 参数用于强制执行更改，以便无需确认。

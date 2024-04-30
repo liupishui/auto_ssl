@@ -23,6 +23,7 @@ let app = new Vue({
         }
         ipcRenderer.on('updateRst',(event,args)=>{
             // console.log(args)
+            console.log(args)
             this.domainList.forEach((item, index)=>{
                 if(item.name == args.name){
                     this.$data.domainList[index].isUpdateInProgress = false;
@@ -38,11 +39,11 @@ let app = new Vue({
                     return;
                 }
                 if(new Date().getTime() - item.lastUpdateTime > 88*24*60*60*1000){
-                    //88天更新一次
+                    //88天更新一次,90天到期提前更新
                     if (new Date().getHours()<4 && new Date().getHours()>=0) {
                         //凌晨1到3点自动更新
+                        this.update(index);
                     }
-                    this.update(index);
                 }
             })
         }, 1000);
