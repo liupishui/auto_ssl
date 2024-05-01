@@ -60,7 +60,7 @@ let app = new Vue({
                 if (item.lastUpdateTime==0) {
                     rstStr = '证书未初始化';
                 }else{
-                    rstStr = '有效期至:' + new Date(new Date(item.lastUpdateTime).getTime() + 89*24*60*60*1000).toLocaleDateString();
+                    rstStr = '有效期至:' + new Date(new Date(item.lastUpdateTime).getTime() + 90*24*60*60*1000).toLocaleDateString();
                 }
                 return rstStr;
             }

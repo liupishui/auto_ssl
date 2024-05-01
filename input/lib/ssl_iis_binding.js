@@ -18,6 +18,7 @@ function ssl_iis_binding(certificateSubject,certificateHash){
     // 证书拥有者 certificateSubject, 证书哈希certificateHash
     // 将证书绑定到iis对应的站点上,根据证书信息和iis里已有信息，重新绑定ssl，需要siteName对应的站点已经配置过相同名字的ssl
     let siteNameList = getSiteNameList(certificateSubject);
+    let isAllBinded = true;
     for(i=0;i<siteNameList.length;i++){
         // powershell绑定证书
         let commandScript = `Import-Module WebAdministration
@@ -30,9 +31,10 @@ function ssl_iis_binding(certificateSubject,certificateHash){
         try{
             spawnSync('powershell',['-Command', commandScript],{encoding:'utf-8'})
         }catch(e){
-
+            isAllBinded = false;
         }
     }
+   return isAllBinded;
 }
 // console.log(getSiteNameList('CN=qk6080.com')[0]);
 module.exports = ssl_iis_binding;

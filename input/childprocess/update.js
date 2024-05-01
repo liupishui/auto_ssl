@@ -1,16 +1,19 @@
 let rst = { isUpdate: false };
 process.on('message', async args => {
     let certbot = require('../lib/certbot.js');
-    if (await certbot(args.command)) {
+    let fullchainPath = await certbot(args.command);
+    if (fullchainPath) {
         // pem转pfx
         let pem_to_pfx = require('../lib/pem_to_pfx.js');
-        if (await pem_to_pfx(`C:/Certbot/live/${args.name}/fullchain.pem`, `C:/Certbot/live/${args.name}/privkey.pem`, `C:/Certbot/live/${args.name}/pro.pfx`)) {
+        let path = require('path');
+        // console.log(path.normalize(str));
+        if (await pem_to_pfx(path.normalize(`${fullchainPath}/fullchain.pem`), path.normalize(`${fullchainPath}/privkey.pem`), path.normalize(`${fullchainPath}/pro.pfx`))) {
             //获取原有证书
             let certificateList = require('../lib/certificateList.js');
             let certificateListArr = certificateList();
             // 证书导入
             let import_pfx = require('../lib/import_pfx.js');
-            if (await import_pfx(`C:/Certbot/live/${args.name}/pro.pfx`)) {
+            if (await import_pfx(path.normalize(`${fullchainPath}/pro.pfx`))) {
                 rst.isUpdate = true;
                 //因为有的服务器不需要或者没有启用iis服务器，所有证书绑定是否成功都默认证书更新成功了。
                 // 没有启用iis服务器执行证书绑定等其他命令失败，rst.isUpdate=false会导致证书不断下载更新

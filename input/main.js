@@ -62,7 +62,7 @@ let windowsAll = [];
 function createWindow(URL, config) {
   config || (config = {});
   let defaultConfig = {
-    title: 'axureshow',
+    title: 'ssl证书自动更新',
     width: 818,
     height: 585,
     easyClose: true,// 默认点击窗口右上角的按钮可以关闭
