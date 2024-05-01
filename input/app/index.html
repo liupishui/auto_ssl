@@ -17,7 +17,14 @@
       padding: 0;
       margin: 0;
     }
-
+    *::-webkit-scrollbar{
+      width: 6px;
+      height: 6px;
+      background: #2b2b2b;
+    }
+    *::-webkit-scrollbar-thumb{
+      background: #ccc;
+    }
     body {
       background: #f2f2f2;
       padding: 20px 20px 0;
@@ -43,9 +50,26 @@
     .form-box .tip {
       display: flex;
       color: #666;
-      line-height: 2.8;
+      line-height: 1.6;
+      flex-flow: column;
+      justify-content: center;
+      padding: 5px 0;
+      text-align: center;
+      width: 100%;
+      box-sizing: border-box;
     }
-
+    .form-box .tip code{
+      display: block;
+      width: 90%;
+      background: #fff;
+      color: #333;
+      padding: 0 5px;
+      line-height: 1.8;
+      white-space: nowrap;
+      overflow-x: auto;
+      margin: 0 auto;
+      border-radius: 4px;
+    }
     .btn-primary {
       padding: 0 20px;
       height: 38px;
@@ -59,12 +83,14 @@
     .btn-primary:hover {
       background-color: #2290f7;
     }
-
+    .link{
+      color: #2290f7;
+    }
     .certlist {
       background: #fff;
       border-top: 1px solid #ccc;
       margin: 0 -20px;
-      height: calc(100vh - 110px);
+      height: calc(100vh - 154px);
       overflow-y: auto;
     }
     .certlist .item{
@@ -100,8 +126,13 @@
         <input type="text" class="input_text" v-model="commandTemp" placeholder="请输入命令"> <button class="btn-primary" @click="addCommand">添加</button>
       </div>
       <div class="tip">
-        ACME 自动化获取地址 :
-        <div @click="openLink('https://freessl.cn/acme-deploy')" class="link">https://freessl.cn/acme-deploy</div>
+        <div>
+          ACME 获取证书命令:<code>certbot certonly -d *.test.com --manual --preferred-challenges dns-01 --server https://acme-v02.api.letsencrypt.org/directory</code>
+        </div>
+        <div>
+          certbot下载地址:<a class="link" @click="openLink('https://github.com/certbot/certbot/releases')">点击下载</a>
+          <!--<div @click="openLink('https://freessl.cn/acme-deploy')" class="link">https://freessl.cn/acme-deploy</div>-->
+          </div>
       </div>
 
     </div>
