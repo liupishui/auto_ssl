@@ -51,4 +51,4 @@ let DB = (function(){
     stmt.run({key:key})
     return true;
   }
-  
+  console.log(DB);
