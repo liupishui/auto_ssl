@@ -6,12 +6,12 @@ let app = new Vue({
     data() {
         return {
             domainList:[
-                {
-                    name:'www.qk6080.com',
-                    command:'certbot certonly --manual -d www.qk6080.com  --server https://acme.freessl.cn/v2/DV90/directory/5012af8ul16u3do2n5km',
-                    isUpdateInProgress:false,
-                    lastUpdateTime:0
-                },
+                // {
+                //     name:'www.qk6080.com',
+                //     command:'certbot certonly --manual -d www.qk6080.com  --server https://acme.freessl.cn/v2/DV90/directory/5012af8ul16u3do2n5km',
+                //     isUpdateInProgress:false,
+                //     lastUpdateTime:0
+                // },
             ],
             commandTemp:'',
         }

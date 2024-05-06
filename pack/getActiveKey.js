@@ -1,5 +1,5 @@
 //获取激活秘钥
-let mac = `fc:aa:14:7d:03:57`;
+let mac = `52:54:00:35:ce:77`;
 let crypto = require('crypto');
 const fs = require('fs');
 //读取私钥
