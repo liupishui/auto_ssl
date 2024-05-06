@@ -49,7 +49,7 @@ filesCat.preloadFiles = [];
 filesCat.libFiles =[];
 filesCat.appFiles =[];
 let extraFiles = [
-  'app/js',
+  'app/js/',
   'app/img',
   'app/css',
   'extraResources',
