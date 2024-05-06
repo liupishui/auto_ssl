@@ -147,7 +147,6 @@ function createWindow(URL, config) {
     newWin.setAlwaysOnTop(true);
   };
   newWin.on('show', function () {
-    console.log(2222);
     //tray.setHighlightMode('always');
   });
   newWin.on('hide', function () {
@@ -226,7 +225,7 @@ if (!gotTheLock) {
 
 async function launchRenderer() {
   await app.whenReady();
-  let mainWindow = createWindow(__dirname + '/app/index.html', { openDevTools: true, show: true, frame: true });
+  let mainWindow = createWindow(__dirname + '/app/index.html', { openDevTools: false, show: true, frame: true });
   
     //APP自动升级
     let appAutoUpate = require(__dirname + '/lib/appAutoUpdate.js');
