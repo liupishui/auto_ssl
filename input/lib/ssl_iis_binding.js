@@ -29,7 +29,22 @@ function ssl_iis_binding(certificateSubject,certificateHash){
         $binding = Get-WebBinding -Name $siteName -Port 443 -Protocol https
         $binding.AddSslCertificate($thumbprint, $certStore)`
         try{
-            spawnSync('powershell',['-Command', commandScript],{encoding:'utf-8'})
+            spawnSync('powershell',['-Command', commandScript],{encoding:'utf-8'});
+            //绑定结束重启该网站
+            let commandScriptRestartSite = `Import-Module WebAdministration
+            $siteName = "${siteNameList[i]}"
+            
+            # 停止指定名称的网站
+            Stop-WebSite -Name $siteName
+            
+            # 等待一段时间，确保网站已经停止
+            Start-Sleep -Seconds 2
+            
+            # 启动指定名称的网站
+            Start-WebSite -Name $siteName
+            `
+            spawnSync('powershell',['-Command', commandScriptRestartSite],{encoding:'utf-8'});
+
         }catch(e){
             isAllBinded = false;
         }

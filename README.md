@@ -262,6 +262,10 @@ $binding.AddSslCertificate($thumbprint, $certStore)
 
 `
 
+## powershell重启web站点
+
+[Restart-WebItem](https://learn.microsoft.com/zh-cn/powershell/module/webadministration/restart-webitem?view=windowsserver2022-ps&viewFallbackFrom=exchange-ps)
+
 ### certbot安装路径
 
 C:/Program Files/Certbot

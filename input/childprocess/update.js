@@ -41,9 +41,9 @@ process.on('message', async args => {
                         }
                     }
                     //删除原有证书结束
-                    //重启iis
-                    let { execSync } = require('child_process');
-                    execSync('iisreset')
+                    // // 重启iis，改为重启单个web站点
+                    // let { execSync } = require('child_process');
+                    // execSync('iisreset')
                 } catch (e) {
                    // rst.isUpdate = false;
                 }

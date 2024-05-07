@@ -99,13 +99,17 @@ let app = new Vue({
                 alert('命令格式不正确，请认真检查');
             }
         },
-        update(index){
+        update(index,isClick = false){
             //更新单个证书
             if(this.$data.domainList[index].isUpdateInProgress){
+                // alert(this.$data.domainList[index].isUpdateInProgress);
+                if (isClick==true) {
+                    alert('正在更新中，请稍后');
+                }
                 return;
             }
-            ipcRenderer.send('updatePfx',this.$data.domainList[index]);
             this.$data.domainList[index].isUpdateInProgress = true;
+            ipcRenderer.send('updatePfx',this.$data.domainList[index]);
         },
         openLink(link){
             electronRemote.shell.openExternal(link)
