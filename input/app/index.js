@@ -91,7 +91,7 @@ let app = new Vue({
                     return item.name == commandName;
                 }).length > 0;
                 if (!hasDomain) {
-                    this.domainList.push(commondTemp);
+                    this.$data.domainList.push(commondTemp);
                 }else{
                     alert('域名已存在，请勿重复添加');
                 }
