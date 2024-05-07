@@ -6,7 +6,7 @@ let mac = getMac().toLowerCase();
 //显示mac地址
 $(".mac").text(mac);
 $(".btn_normal").click(function(){
-    let activeKey = $('.input_text1').val().trim();
+    let activeKey = $('.input_text1').val().replace(/\s+/g,'');
     if(activeKey == ''){
         alert('请输入激活码');
         return;
