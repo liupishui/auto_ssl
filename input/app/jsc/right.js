@@ -1,4 +1,4 @@
-//执行权限
+//执行权限开始，需要将此段代码拷贝到除了active.html外的每个html对应的js文件里面
 (function(){
     //没有激活或者没有权限
     let hasRight = true;
@@ -20,3 +20,4 @@
         window.location.href = __dirname_app + '/app/active.html';
     }
 })()
+//执行权限结束
