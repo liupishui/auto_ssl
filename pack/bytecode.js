@@ -23,21 +23,13 @@ exports.compile = function compile(filename,inputPath,filesCat) {
     // console.log(path.relative(inputPath,filename));
     if(path.relative(inputPath,filename).indexOf('app')===0){
       // console.log('app',filename);
-      try{
-        const script = new vm.Script(code);
-        const raw = script.createCachedData({ produceCachedData: true, source: 'my-cache-directory' });
-        return encode(raw);  
-      }catch(e){
-        console.log(filename,inputPath,e);
-      }
+      const script = new vm.Script(code);
+      const raw = script.createCachedData({ produceCachedData: true, source: 'my-cache-directory' });
+      return encode(raw);  
     }else{
-      try{
-        const script = new vm.Script(_module.wrap(code));
-        const raw = script.createCachedData({ produceCachedData: true, source: 'my-cache-directory' });
-        return encode(raw);    
-      }catch(e){
-        console.log(filename,inputPath,e);
-      }
+      const script = new vm.Script(_module.wrap(code));
+      const raw = script.createCachedData({ produceCachedData: true, source: 'my-cache-directory' });
+      return encode(raw);  
     }
   // }
 };

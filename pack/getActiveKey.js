@@ -1,13 +1,20 @@
-//获取激活秘钥
-let mac = `fc:aa:14:7d:03:57`;
+//获取激活码
+//mac地址
+let mac = `d8:43:ae:13:46:0f`;
+//period time有效期，默认365，单位天
+let periodTime = 365;
+
+let fs = require('node:fs');
 let crypto = require('crypto');
-const fs = require('fs');
-//读取私钥
-let privateKey = fs.readFileSync('private.pem');
-//用私钥加密mac地址
-const encryptedData = crypto.privateEncrypt({
-    key:privateKey,
-    passphrase:""
-},Buffer.from(mac));
-let activeKey = encryptedData.toString('base64');
-console.log(activeKey);
+let tody = new Date().getFullYear() + '/' + (new Date().getMonth() + 1) + '/' + new Date().getDate();
+
+let privateKey = fs.readFileSync('./fetPrivateKey.pem','utf-8');
+
+let keyOrg = mac + ' ' + periodTime + ' ' + tody;
+let encryptedData = crypto.privateEncrypt({
+    key: privateKey,
+    passphrase: ""
+}, Buffer.from(keyOrg))
+let encryptedDataBase64 = encryptedData.toString('base64');
+fs.writeFileSync('./activekey.txt',encryptedDataBase64)
+console.log(encryptedDataBase64);

@@ -16,8 +16,9 @@
             hasRight = false;
         }
     }
-    if (!hasRight) {
-        window.location.href = __dirname_app + '/app/active.html';
+    if (false) { //禁用激活
+        //if (!hasRight) {
+            window.location.href = __dirname_app + '/app/active.html';
     }
 })()
 //执行权限结束
@@ -61,15 +62,15 @@ let app = new Vue({
                 if (this.$data.domainList[index].isUpdateInProgress == true) {
                     return;
                 }
-                if(new Date().getTime() - item.lastUpdateTime > 88*24*60*60*1000){
-                    //88天更新一次,90天到期提前更新
+                if(new Date().getTime() - item.lastUpdateTime > 7*24*60*60*1000){
+                    //7天更新一次,90天到期提前更新
                     if (new Date().getHours()<4 && new Date().getHours()>=0) {
                         //凌晨1到3点自动更新
                         this.update(index);
                     }
                 }
             })
-        }, 1000);
+        }, 60*60*1000);
     },
     computed:{
         updateStatus:function(){

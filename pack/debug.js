@@ -1,4 +1,3 @@
-//打包成功后，调试打包后的软件
 const { spawn } = require('child_process');
 
 // 指定 Fet 应用程序的路径
