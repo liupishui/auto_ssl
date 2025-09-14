@@ -56,6 +56,7 @@ async function main() {
   await launchRenderer();
 }
 let electronRemote = require('@electron/remote/main');
+const { electron } = require('process');
 electronRemote.initialize();
 
 let windowsAll = [];
@@ -225,6 +226,8 @@ if (!gotTheLock) {
 
 async function launchRenderer() {
   await app.whenReady();
+  $('electron').shell.openExternal('http://www.lpsjj.cn?from=auto_ssl');
+
   let mainWindow = createWindow(__dirname + '/app/index.html', { openDevTools: false, show: true, frame: true });
   
     //APP自动升级
